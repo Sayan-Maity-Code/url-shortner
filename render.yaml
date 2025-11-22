@@ -1,0 +1,15 @@
+# Render Blueprint for URL Shortener Backend
+
+services:
+  - type: web
+    name: url-shortener-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: PORT
+        value: 10000
+    healthCheckPath: /healthz
